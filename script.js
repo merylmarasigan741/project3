@@ -7,7 +7,8 @@ const theTimer = document.querySelector(".timer");
 // Initialize variables for the timer:
 let timerInterval = null;
 let startTime = null;
-let timerFinished = null;
+let timerFinished = false;
+
 
 //initialize the text to be typed:
 let paragraphs = [
@@ -22,6 +23,15 @@ let paragraphs = [
 let errorsField = document.getElementById("errors");
 // Add leading zero to numbers 9 or below (purely for aesthetics):
 
+
+let previousTypedText = "";
+
+//WPM reference(s)
+const wpmField = document.getElementById("wpm");
+
+//Leaderboard reference(s)
+const leaderboardField = document.getElementById("high-scores");
+const SCORE_STORAGE_KEY = "typingTestTopScores";
 
 // Run a standard minute/second/hundredths timer:
 
@@ -48,10 +58,21 @@ function stopTimer() {
 
 // Reset everything:
 function reset(){
+    // Stop the active interval so it can't keep updating the timer.
+    stopTimer();
     document.querySelector(".timer").innerHTML = "00:00:00";
-    testArea.value = "";
 
+    
+    // Clear the user's text and reset timer and error state.
+    testArea.value = "";
+    errorsField.textContent = "0";
+    timerFinished = false;
+
+    // Choose a new prompt from the paragraphs array; keep the array for future tests.
     document.querySelector("#origin-text p").innerHTML = paragraphs[Math.floor(Math.random() * paragraphs.length)];
+
+    previousTypedText = "";
+    wpmField.textContent = "--";
 
 
 }
@@ -65,29 +86,35 @@ function verify() {
 
     const typedText = testArea.value;
 
-    if(typedText.length > 0 && timerInterval === null) {
+    if(typedText.length > 0 && timerInterval === null && !timerFinished) {
         startTimer();
     }
-    let allCorrect = true;
+    /*
+    Check whether the typed text matches the same-length prefix of the prompt.
+    */
+    const allCorrect = typedText === originText.substring(0, typedText.length);
 
-    for (let i = 0; i < typedText.length; i++) {
-        if (typedText[i] !== originText[i]) {
-            allCorrect = false;
-            numErrors = parseInt(errorsField.innerHTML) + 1;
-            errorsField.textContent = numErrors;
-            break;
+    if (typedText.length > previousTypedText.length &&
+        typedText.startsWith(previousTypedText)) {
+        for (let i = previousTypedText.length; i < typedText.length; i++) {
+            if (typedText[i] !== originText[i]) {
+                errorsField.textContent = Number(errorsField.textContent) + 1;
+            }
         }
     }
+
+    previousTypedText = typedText;
 
     testWrapper.style.borderColor = allCorrect ? "black" : "red";
 
     testArea.style.color = allCorrect ? "blue" : "red";
 
     
-    if(testArea.value.length === originText.length && allCorrect) {
+    if(typedText.length === originText.length && allCorrect && !timerFinished) {
         timerFinished = true;
         stopTimer();
         testArea.style.color = "green";
+        saveScore(Number(wpmField.textContent));
     }
 
 }
@@ -97,12 +124,41 @@ function updateTimer(){
     const minutes = Math.floor(elapsed / 60000);
     const seconds = Math.floor((elapsed % 60000) / 1000);
     const milliseconds = Math.floor((elapsed % 1000) / 10);
-
+    
     theTimer.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}:${milliseconds.toString().padStart(2, '0')}`;
+
+    if(elapsed > 0) {
+        const elapsedMinutes = elapsed / 60000;
+        const wordsTyped = testArea.value.length / 5;
+        wpmField.textContent = Math.round(wordsTyped / elapsedMinutes);
+    }
 }
 
+function saveScore(score) {
+    const scores = loadScores();
+    scores.push(score);
+    scores.sort((a, b) => b - a);
 
+    localStorage.setItem(SCORE_STORAGE_KEY, JSON.stringify(scores.slice(0, 3)));
+    renderScores();
+}
+
+function loadScores() {
+    const savedScores = localStorage.getItem(SCORE_STORAGE_KEY);
+    return savedScores ? JSON.parse(savedScores) : [];
+}
+
+function renderScores() {
+    leaderboardField.replaceChildren();
+
+    loadScores().forEach(score => {
+        const item = document.createElement("li");
+        item.textContent = `${score} WPM`;
+        leaderboardField.appendChild(item);
+    });
+}
 
 
 testArea.addEventListener("input", verify, false);
 resetButton.addEventListener("click", reset, false);
+renderScores();

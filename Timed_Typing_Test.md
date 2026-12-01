@@ -8,7 +8,7 @@ The purpose of this project is to demonstrate an understanding of JavaScript obj
 
 You are provided with a basic HTML structure, a CSS stylesheet, and a skeleton JavaScript file. You must implement the logic to make the app functional and interactive.
 
-### 1. Core Functionality
+### 1. Core Functionality [X]
 
 - **Standard Timer:** Implement a minute/second/hundredths timer (00:00:00).
 - **Input Validation:** Compare the user's input in the textarea with the provided origin text.
@@ -19,19 +19,19 @@ You are provided with a basic HTML structure, a CSS stylesheet, and a skeleton J
 
 To receive full credit and satisfy the "Creativity" component of the rubric, you must implement the following:
 
-- **Dynamic Visual Feedback:**
+- **Dynamic Visual Feedback: [X]**
   - The border color of the `.test-wrapper` must change in real-time.
   - **Blue:** While typing and matching the text correctly.
   - **Orange/Red:** If a typo is detected (input doesn't match the substring of the origin).
   - **Green:** When the test is successfully completed.
-- **Data Persistence (Local Storage):**
+- **Data Persistence (Local Storage):[X]**
   - Display the **Top Three Fastest Scores** on the page.
   - These scores must persist across browser refreshes using the `localStorage` API.
 
-- **Content Randomization:**
+- **Content Randomization: [X]**
   - Create an array of at least 5 different text paragraphs in your JavaScript file.
   - Each time the "Start Over" button is clicked, a random paragraph from the array should be injected into the `#origin-text p` element.
-- **Live Performance Metrics:**
+- **Live Performance Metrics:[X]**
   - **WPM (Words Per Minute):** Calculate and display the WPM using the standard formula: `(Total Characters / 5) / (Total Seconds / 60)`.
   - **Error Counter:** Keep track of how many times the user makes a mistake (mismatching characters) during a single session.
 
