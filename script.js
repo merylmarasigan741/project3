@@ -4,11 +4,12 @@ const originTextElement = document.querySelector("#origin-text p");
 const resetButton = document.querySelector("#reset");
 const theTimer = document.querySelector(".timer");
 
-
+// Initialize variables for the timer:
 let timerInterval = null;
 let startTime = null;
 let timerFinished = null;
 
+//initialize the text to be typed:
 let paragraphs = [
     'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
     'The quick brown fox jumps over the lazy dog. This sentence contains every letter of the alphabet.',
@@ -17,7 +18,8 @@ let paragraphs = [
     'To be, or not to be, that is the question: Whether \'tis nobler in the mind to suffer The slings and arrows of outrageous fortune, Or to take arms against a sea of troubles And by opposing end them.'    
 ]
 
-
+//initialize the number of errors name 
+let errorsField = document.getElementById("errors");
 // Add leading zero to numbers 9 or below (purely for aesthetics):
 
 
@@ -71,6 +73,8 @@ function verify() {
     for (let i = 0; i < typedText.length; i++) {
         if (typedText[i] !== originText[i]) {
             allCorrect = false;
+            numErrors = parseInt(errorsField.innerHTML) + 1;
+            errorsField.textContent = numErrors;
             break;
         }
     }
