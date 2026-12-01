@@ -20,9 +20,27 @@ const theTimer = document.querySelector(".timer");
 // Reset everything:
 function reset(){
     document.querySelector(".timer").innerHTML = "00:00:00";
+    testArea.value = "";
 }
-
-resetButton.addEventListener("click", reset, false);
 
 
 // Event listeners for keyboard input and the reset button:
+
+function verify() {
+    const typedText = testArea.value;
+    let allCorrect = true;
+
+    for (let i = 0; i < typedText.length; i++) {
+        if (typedText[i] !== originText[i]) {
+            allCorrect = false;
+            break;
+        }
+    }
+
+    testArea.style.color = allCorrect ? "green" : "red";
+
+    
+}
+
+testArea.addEventListener("input", verify, false);
+resetButton.addEventListener("click", reset, false);
