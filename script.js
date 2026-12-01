@@ -12,11 +12,11 @@ let timerFinished = false;
 
 //initialize the text to be typed:
 let paragraphs = [
-    'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-    'The quick brown fox jumps over the lazy dog. This sentence contains every letter of the alphabet.',
-    'In a village of La Mancha, the name of which I have no desire to call to mind, there lived not long since one of those gentlemen that keep a lance in the lance-rack, an old buckler, a lean hack, and a greyhound for coursing.',
-    'It was the best of times, it was the worst of times, it was the age of wisdom, it was the age of foolishness, it was the epoch of belief, it was the epoch of incredulity.',
-    'To be, or not to be, that is the question: Whether \'tis nobler in the mind to suffer The slings and arrows of outrageous fortune, Or to take arms against a sea of troubles And by opposing end them.'    
+    "The quick brown fox jumps over the lazy dog.",
+    "Pack my box with five dozen liquor jugs.",
+    "How vexingly quick daft zebras jump!",
+    "Bright vixens jump; dozy fowl quack.",
+    "Sphinx of black quartz, judge my vow."
 ]
 
 //initialize the number of errors name 
@@ -67,13 +67,14 @@ function reset(){
     testArea.value = "";
     errorsField.textContent = "0";
     timerFinished = false;
+    testWrapper.style.borderColor = "";
+    testArea.style.color = "";
 
     // Choose a new prompt from the paragraphs array; keep the array for future tests.
-    document.querySelector("#origin-text p").innerHTML = paragraphs[Math.floor(Math.random() * paragraphs.length)];
+    setRandomPrompt();
 
     previousTypedText = "";
     wpmField.textContent = "--";
-
 
 }
 
@@ -105,14 +106,19 @@ function verify() {
 
     previousTypedText = typedText;
 
-    testWrapper.style.borderColor = allCorrect ? "black" : "red";
+    testWrapper.style.borderColor = typedText.length === 0
+        ? ""
+        : allCorrect ? "blue" : "red";
 
-    testArea.style.color = allCorrect ? "blue" : "red";
+    testArea.style.color = typedText.length === 0
+        ? ""
+        : allCorrect ? "blue" : "red";
 
     
     if(typedText.length === originText.length && allCorrect && !timerFinished) {
         timerFinished = true;
         stopTimer();
+        testWrapper.style.borderColor = "green";
         testArea.style.color = "green";
         saveScore(Number(wpmField.textContent));
     }
@@ -158,7 +164,13 @@ function renderScores() {
     });
 }
 
+function setRandomPrompt() {
+    const randomIndex = Math.floor(Math.random() * paragraphs.length);
+    originTextElement.textContent = paragraphs[randomIndex];
+}
+
 
 testArea.addEventListener("input", verify, false);
 resetButton.addEventListener("click", reset, false);
 renderScores();
+setRandomPrompt();
