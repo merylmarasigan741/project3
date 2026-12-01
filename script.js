@@ -1,12 +1,21 @@
 const testWrapper = document.querySelector(".test-wrapper");
 const testArea = document.querySelector("#test-area");
-const originText = document.querySelector("#origin-text p").innerHTML;
+const originTextElement = document.querySelector("#origin-text p");
 const resetButton = document.querySelector("#reset");
 const theTimer = document.querySelector(".timer");
+
 
 let timerInterval = null;
 let startTime = null;
 let timerFinished = null;
+
+let paragraphs = [
+    'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+    'The quick brown fox jumps over the lazy dog. This sentence contains every letter of the alphabet.',
+    'In a village of La Mancha, the name of which I have no desire to call to mind, there lived not long since one of those gentlemen that keep a lance in the lance-rack, an old buckler, a lean hack, and a greyhound for coursing.',
+    'It was the best of times, it was the worst of times, it was the age of wisdom, it was the age of foolishness, it was the epoch of belief, it was the epoch of incredulity.',
+    'To be, or not to be, that is the question: Whether \'tis nobler in the mind to suffer The slings and arrows of outrageous fortune, Or to take arms against a sea of troubles And by opposing end them.'    
+]
 
 
 // Add leading zero to numbers 9 or below (purely for aesthetics):
@@ -39,14 +48,19 @@ function stopTimer() {
 function reset(){
     document.querySelector(".timer").innerHTML = "00:00:00";
     testArea.value = "";
+
+    document.querySelector("#origin-text p").innerHTML = paragraphs[Math.floor(Math.random() * paragraphs.length)];
+
+
 }
 
 
 // Event listeners for keyboard input and the reset button:
 
 function verify() {
+    const originText = originTextElement.textContent;
 
-    
+
     const typedText = testArea.value;
 
     if(typedText.length > 0 && timerInterval === null) {
