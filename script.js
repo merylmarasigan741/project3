@@ -61,11 +61,15 @@ function verify() {
         }
     }
 
-    testArea.style.color = allCorrect ? "green" : "red";
+    testWrapper.style.borderColor = allCorrect ? "black" : "red";
 
+    testArea.style.color = allCorrect ? "blue" : "red";
+
+    
     if(testArea.value.length === originText.length && allCorrect) {
         timerFinished = true;
         stopTimer();
+        testArea.style.color = "green";
     }
 
 }
