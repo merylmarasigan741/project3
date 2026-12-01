@@ -18,6 +18,11 @@ const theTimer = document.querySelector(".timer");
 
 
 // Reset everything:
+function reset(){
+    document.querySelector(".timer").innerHTML = "00:00:00";
+}
+
+resetButton.addEventListener("click", reset, false);
 
 
 // Event listeners for keyboard input and the reset button:
