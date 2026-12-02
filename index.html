@@ -18,35 +18,40 @@
         <article class="intro">
             <p>This is a typing test. Your goal is to duplicate the provided text, EXACTLY, in the field below. The timer starts when you start typing, and only stops when you match this text exactly. Good Luck!</p>
         </article><!-- .intro -->
-        <section class="test-area">
-            <div id="origin-text">
-                <p>The text to test.</p>
-            </div><!-- #origin-text -->
+        <section class="test-perf">
+            <section class="test-area">
+                <div id="origin-text">
+                    <p>The text to test.</p>
+                </div><!-- #origin-text -->
 
-            <div class="test-wrapper">
-                <textarea id="test-area" name="textarea" rows="6" placeholder="The clock starts when you start typing."></textarea>
-            </div><!-- .test-wrapper -->
+                <div class="test-wrapper">
+                    <textarea id="test-area" name="textarea" rows="6" placeholder="The clock starts when you start typing."></textarea>
+                </div><!-- .test-wrapper -->
 
-            <div class="meta">
-                <section id="clock">
-                    <div class="timer">00:00:00</div>
-                </section>
+                <div class="meta">
+                    <section id="clock">
+                        <div class="timer">00:00:00</div>
+                    </section>
 
-                <button id="reset">Start over</button>
-                <div>
+                    <button id="reset">Start over</button>
+                </div><!-- .meta -->
+
+
+                <div class="errors">
                     Number of Errors: <span id="errors">0</span>
                 </div>
 
-                <div>
+                <div class="wpm">
                     WPM: <span id="wpm">--</span>
                 </div>
 
-                <section>
+            </section><!-- .test-area -->
+
+            <section class="leaderboard">
                     <h2>Top 3 Scores (WPM)</h2>
                     <ol id="high-scores"></ol>
-                </section>
-            </div><!-- .meta -->
-        </section><!-- .test-area -->
+            </section>
+        </section>
     </main>
 
 </body>
