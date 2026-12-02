@@ -39,7 +39,7 @@ const SCORE_STORAGE_KEY = "typingTestTopScores";
 // Match the text entered with the provided text on the page:
 
 
-// Start the timer:
+// Starts the timer once and records when typing began.
 function startTimer() {
     if (!timerInterval) {
         startTime = performance.now();
@@ -47,7 +47,7 @@ function startTimer() {
     }
 }
 
-//Stop the timer:
+// Stops the interval and updates the display with the final elapsed time.
 function stopTimer() {
     if (timerInterval !== null) {
         clearInterval(timerInterval);
@@ -125,6 +125,7 @@ function verify() {
 
 }
 
+// Updates the elapsed-time display and recalculates the current WPM.
 function updateTimer(){
     const elapsed = performance.now() - startTime;
     const minutes = Math.floor(elapsed / 60000);
@@ -140,6 +141,7 @@ function updateTimer(){
     }
 }
 
+// Adds a completed WPM score, keeps the top three, and saves them locally.
 function saveScore(score) {
     const scores = loadScores();
     scores.push(score);
@@ -149,11 +151,13 @@ function saveScore(score) {
     renderScores();
 }
 
+// Loads the saved score list from local storage, or returns an empty list.
 function loadScores() {
     const savedScores = localStorage.getItem(SCORE_STORAGE_KEY);
     return savedScores ? JSON.parse(savedScores) : [];
 }
 
+// Rebuilds the leaderboard from the scores currently stored locally.
 function renderScores() {
     leaderboardField.replaceChildren();
 
@@ -164,6 +168,7 @@ function renderScores() {
     });
 }
 
+// Chooses a random practice phrase and displays it as the typing prompt.
 function setRandomPrompt() {
     const randomIndex = Math.floor(Math.random() * paragraphs.length);
     originTextElement.textContent = paragraphs[randomIndex];
