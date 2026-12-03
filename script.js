@@ -5,8 +5,11 @@ const resetButton = document.querySelector("#reset");
 const theTimer = document.querySelector(".timer");
 
 // Initialize variables for the timer:
+// Holds the interval ID so the repeating timer can be stopped; null means it is not running.
 let timerInterval = null;
+// Stores the timestamp when typing starts, used to calculate elapsed time.
 let startTime = null;
+// Tracks whether the current test is complete, preventing another completion from being recorded.
 let timerFinished = false;
 
 
@@ -83,18 +86,17 @@ function reset(){
 
 function verify() {
     const originText = originTextElement.textContent;
-
-
     const typedText = testArea.value;
 
+    // Start timing on the first input, but not after the test is complete.
     if(typedText.length > 0 && timerInterval === null && !timerFinished) {
         startTimer();
     }
-    /*
-    Check whether the typed text matches the same-length prefix of the prompt.
-    */
+
+    // Check whether all text entered so far matches the beginning of the prompt.
     const allCorrect = typedText === originText.substring(0, typedText.length);
 
+    // Count incorrect newly added characters; deleting text does not add errors.
     if (typedText.length > previousTypedText.length &&
         typedText.startsWith(previousTypedText)) {
         for (let i = previousTypedText.length; i < typedText.length; i++) {
@@ -104,8 +106,10 @@ function verify() {
         }
     }
 
+    // Save the current input so the next event can identify newly added characters.
     previousTypedText = typedText;
 
+    // Show neutral styling when empty, blue for a correct prefix, and red for a typo.
     testWrapper.style.borderColor = typedText.length === 0
         ? ""
         : allCorrect ? "blue" : "red";
@@ -114,7 +118,7 @@ function verify() {
         ? ""
         : allCorrect ? "blue" : "red";
 
-    
+    // Stop the timer and save the score only when the full prompt matches exactly.
     if(typedText.length === originText.length && allCorrect && !timerFinished) {
         timerFinished = true;
         stopTimer();
