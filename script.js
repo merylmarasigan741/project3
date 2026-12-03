@@ -27,6 +27,7 @@ let errorsField = document.getElementById("errors");
 // Add leading zero to numbers 9 or below (purely for aesthetics):
 
 
+//previousTypedText remembers what was in the textarea during the previous input event
 let previousTypedText = "";
 
 //WPM reference(s)
@@ -76,6 +77,8 @@ function reset(){
     // Choose a new prompt from the paragraphs array; keep the array for future tests.
     setRandomPrompt();
 
+    //sets what was in the textarea during the previous input event to blank
+    //clears that memory to match the now-empty textarea
     previousTypedText = "";
     wpmField.textContent = "--";
 
@@ -97,6 +100,8 @@ function verify() {
     const allCorrect = typedText === originText.substring(0, typedText.length);
 
     // Count incorrect newly added characters; deleting text does not add errors.
+    
+    //errors are counted only when the current text is longer than previousTypedText and starts with it.
     if (typedText.length > previousTypedText.length &&
         typedText.startsWith(previousTypedText)) {
         for (let i = previousTypedText.length; i < typedText.length; i++) {
