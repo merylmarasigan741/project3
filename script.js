@@ -100,7 +100,6 @@ function verify() {
     const allCorrect = typedText === originText.substring(0, typedText.length);
 
     // Count incorrect newly added characters; deleting text does not add errors.
-    
     //errors are counted only when the current text is longer than previousTypedText and starts with it.
     if (typedText.length > previousTypedText.length &&
         typedText.startsWith(previousTypedText)) {
